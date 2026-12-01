@@ -1,0 +1,47 @@
+{
+  "name": "subagent-model-router",
+  "version": "0.1.0",
+  "description": "Runs each subagent on the cheapest model that can do its task as well as the main model, chosen per task.",
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Route subagent models",
+      "description": "Pick a cheaper model per subagent task when it would be equally correct.",
+      "default": true
+    },
+    "classifierModel": {
+      "type": "string",
+      "title": "Classifier model",
+      "description": "Model that judges which tier each subagent task needs.",
+      "options": ["haiku", "sonnet"],
+      "default": "haiku"
+    },
+    "floor": {
+      "type": "string",
+      "title": "Lowest model",
+      "description": "The cheapest model the router may ever pick.",
+      "options": ["haiku", "sonnet"],
+      "default": "haiku"
+    },
+    "skipTypes": {
+      "type": "string",
+      "title": "Agent types to leave alone",
+      "description": "Comma-separated subagent types whose own model always wins, e.g. custom agents with a pinned model.",
+      "default": ""
+    },
+    "notify": {
+      "type": "string",
+      "title": "Notify on downgrade",
+      "description": "Show a toast when a subagent is moved to a cheaper model.",
+      "options": ["toast", "off"],
+      "default": "toast"
+    },
+    "upgrades": {
+      "type": "string",
+      "title": "Upgrades above the main model",
+      "description": "ask: confirm with you before a subagent runs on a more expensive model than the main one (declining keeps the main model); never: always keep the main model.",
+      "options": ["ask", "never"],
+      "default": "ask"
+    }
+  }
+}

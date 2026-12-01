@@ -1,0 +1,11 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "Bálint Kondoray" },
+  "plugins": [
+    {
+      "name": "subagent-model-router",
+      "source": "./plugins/subagent-model-router",
+      "description": "Runs each subagent on the cheapest model that can do its task as well as the main model, chosen per task."
+    }
+  ]
+}
